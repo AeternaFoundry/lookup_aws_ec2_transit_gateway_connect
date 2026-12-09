@@ -12,5 +12,12 @@ data "aws_ec2_transit_gateway_connect" "ec2_transit_gateway_connect_lookup" {
       values = filter.value.values
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      read = timeouts.value.read
+    }
+  }
 }
 
